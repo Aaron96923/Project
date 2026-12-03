@@ -195,32 +195,8 @@ p {
     font-size: 1.05rem;
 }
 
-.introduction li {
-    margin: 14px 0 8px;
-}
-
-.introduction .game-link a,
 .reasoning li strong {
     color: var(--yellow);
-}
-
-.introduction .game-link a {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 10px 16px;
-    border: 2px solid var(--yellow);
-    border-radius: 999px;
-    background: #34206f;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    box-shadow: 4px 4px 0 var(--pink);
-}
-
-.introduction .game-link a:hover,
-.introduction .game-link a:focus-visible {
-    color: var(--panel);
-    background: var(--yellow);
 }
 
 .reasoning ul {
@@ -242,12 +218,6 @@ p {
     display: block;
     margin-bottom: 8px;
     font-size: 1.12rem;
-}
-
-.game-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
 }
 
 .game-panel {
@@ -304,35 +274,6 @@ p {
 .game-button:focus-visible {
     background: var(--yellow);
     color: var(--panel);
-}
-
-.frenzy-control {
-    display: inline-block;
-    margin-bottom: 16px;
-    color: var(--yellow);
-    font-weight: 800;
-}
-
-.mole-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    max-width: 520px;
-    margin: 16px 0 20px;
-}
-
-.mole-hole {
-    aspect-ratio: 1.35;
-    border: 3px solid #5135a3;
-    border-radius: 50%;
-    background: #25185e;
-    font-size: clamp(1.8rem, 7vw, 3.5rem);
-    cursor: pointer;
-}
-
-.mole-hole.active {
-    border-color: var(--yellow);
-    background: var(--pink);
 }
 
 .ticket-counter {
@@ -465,8 +406,7 @@ footer strong {
         scroll-behavior: auto;
     }
 
-    nav a,
-    .introduction .game-link a {
+    nav a {
         transition: none;
     }
 }
