@@ -199,13 +199,14 @@ p {
     margin: 14px 0 8px;
 }
 
-.introduction li a,
+.introduction .game-link a,
 .reasoning li strong {
     color: var(--yellow);
 }
 
-.introduction li a {
+.introduction .game-link a {
     display: inline-block;
+    margin-top: 12px;
     padding: 10px 16px;
     border: 2px solid var(--yellow);
     border-radius: 999px;
@@ -216,8 +217,8 @@ p {
     box-shadow: 4px 4px 0 var(--pink);
 }
 
-.introduction li a:hover,
-.introduction li a:focus-visible {
+.introduction .game-link a:hover,
+.introduction .game-link a:focus-visible {
     color: var(--panel);
     background: var(--yellow);
 }
@@ -370,7 +371,7 @@ footer strong {
     }
 
     nav a,
-    .introduction li a {
+    .introduction .game-link a {
         transition: none;
     }
 }
