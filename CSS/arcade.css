@@ -244,6 +244,97 @@ p {
     font-size: 1.12rem;
 }
 
+.game-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.game-panel {
+    margin-bottom: 28px;
+    padding: clamp(20px, 4vw, 36px);
+    border: 3px solid #5135a3;
+    border-radius: 14px;
+    background: var(--panel);
+    box-shadow: 8px 8px 0 #321a74;
+}
+
+.game-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.game-heading p {
+    margin-top: 0;
+}
+
+.game-heading strong {
+    color: var(--yellow);
+    white-space: nowrap;
+}
+
+#pong-canvas {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto;
+    border: 3px solid var(--cyan);
+    border-radius: 8px;
+    background: #09051d;
+}
+
+.game-button {
+    min-width: 180px;
+    padding: 12px 18px;
+    border: 2px solid var(--cyan);
+    border-radius: 6px;
+    background: #34206f;
+    color: var(--yellow);
+    font: inherit;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--pink);
+}
+
+.game-button:hover,
+.game-button:focus-visible {
+    background: var(--yellow);
+    color: var(--panel);
+}
+
+.frenzy-control {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--yellow);
+    font-weight: 800;
+}
+
+.mole-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 520px;
+    margin: 16px 0 20px;
+}
+
+.mole-hole {
+    aspect-ratio: 1.35;
+    border: 3px solid #5135a3;
+    border-radius: 50%;
+    background: #25185e;
+    font-size: clamp(1.8rem, 7vw, 3.5rem);
+    cursor: pointer;
+}
+
+.mole-hole.active {
+    border-color: var(--yellow);
+    background: var(--pink);
+}
+
 .ticket-counter {
     position: fixed;
     top: 18px;
@@ -362,6 +453,10 @@ footer strong {
         top: 10px;
         right: 10px;
         min-width: 96px;
+    }
+
+    .game-heading {
+        flex-direction: column;
     }
 }
 

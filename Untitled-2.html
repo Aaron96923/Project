@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSCI225 Final Project Homepage</title>
+    <title>CSCI225 Arcade</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -34,21 +34,43 @@
         
         <!-- Introduction Section -->
         <section class="introduction">
-            <h2>Description:</h2>
-            <p id="pong">
-                Pong: This all-time classic is now here, be the 1st to win by scoring 10 points against your opponent,
-                but beware, there are extra sets of obstacles to now add into the equation for extra variety.
-                The winner will also receive tickets for a successful win.
-                <span class="game-link"><a href="#pong">Pong Minigame:</a></span>
+            <h2>Description</h2>
+            <p>
+                Play Pong against a CPU or test your reflexes in Whack-a-Mole.
+                Win games to earn tickets that are saved on this device.
             </p>
-            
-            <p id="whack-a-mole">
-               Whack-a-Mole: This classic also joins Pong as an all-time minigame, but like it's predecessor, it also comes
-               with an added twist, with a brand-new "Frenzy" mode for extra chaos. Whack as many moles as you can to recieve 
-               as many tickets as possible for rewards.
-               <span class="game-link"><a href="#whack-a-mole">Whack-a-Mole Minigame:</a></span>
-            </p>
-            
+            <nav class="game-links" aria-label="Game shortcuts">
+                <a href="#pong">Play Pong</a>
+                <a href="#whack-a-mole">Play Whack-a-Mole</a>
+            </nav>
+        </section>
+
+        <section class="game-panel" id="pong">
+            <div class="game-heading">
+                <div>
+                    <h2>Pong</h2>
+                    <p>First player to 10 wins. Move with W/S or the up/down arrow keys.</p>
+                </div>
+                <strong id="pong-status" aria-live="polite">Ready</strong>
+            </div>
+            <canvas id="pong-canvas" width="640" height="360" aria-label="Pong game"></canvas>
+            <button class="game-button" id="pong-start" type="button">Start Pong</button>
+        </section>
+
+        <section class="game-panel" id="whack-a-mole">
+            <div class="game-heading">
+                <div>
+                    <h2>Whack-a-Mole</h2>
+                    <p>Score 30 in 30 seconds, or switch on Frenzy for faster moles.</p>
+                </div>
+                <strong id="mole-status" aria-live="polite">Score: 0 | Time: 30</strong>
+            </div>
+            <label class="frenzy-control">
+                <input id="frenzy-mode" type="checkbox">
+                Frenzy mode
+            </label>
+            <div id="mole-grid" class="mole-grid" aria-label="Whack-a-Mole board"></div>
+            <button class="game-button" id="mole-start" type="button">Start Whack-a-Mole</button>
         </section>
         <!-- Portfolio Section -->
         <section class="reasoning">
@@ -76,7 +98,7 @@
             <p><strong>Contact Information</strong></p>
             <address>
                 Aaron Walton:
-                Email me at: <a href="mailto:yourusername@usca.edu">Ajw62@usca.edu</a><br>
+                Email me at: <a href="mailto:Ajw62@usca.edu">Ajw62@usca.edu</a><br>
                 University of South Carolina Aiken<br>
                 471 University Pkwy, Aiken, SC 29801
             </address>
@@ -97,5 +119,6 @@
         </section>
     </footer>
 
+<script src="JS/arcade.js"></script>
 </body>
 </html>
