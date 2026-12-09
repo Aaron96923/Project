@@ -89,7 +89,6 @@ for (let i = 0; i < 9; i++) {
             clearTimeout(moleRespawnTimeout);
 
             // Remove explosion after 500ms
-            // Remove explosion after 500ms
             moleRespawnTimeout = setTimeout(() => {
                 if (moleGameActive) {
                     const hole = moleBoard.querySelector(".explosion-image");
