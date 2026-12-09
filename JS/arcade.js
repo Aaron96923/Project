@@ -9,6 +9,30 @@ let pongFrame = 0;
 let pongRunning = false;
 let pongAwarded = false;
 
+// --- SOUND SETUP ---
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playPongSound(frequency, duration = 0.08, type = "square") {
+    if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+    }
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+
+    gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + duration);
+}
+// -------------------
+
 const pong = {
     left: { x: 20, y: 145, width: 12, height: 70, score: 0 },
     right: { x: 608, y: 145, width: 12, height: 70, score: 0 },
@@ -22,7 +46,7 @@ const pong = {
 function resetBall(direction = 1) {
     pong.ball.x = 320;
     pong.ball.y = 180;
-    pong.ball.vx = 12.5 * direction;
+    pong.ball.vx = 25 * direction;
     pong.ball.vy = (Math.random() > 0.5 ? 1 : -1) * (4.0 + Math.random() * 2.5);
 }
 
@@ -78,36 +102,55 @@ function updatePong() {
     pong.ball.x += pong.ball.vx;
     pong.ball.y += pong.ball.vy;
 
+    // Top/Bottom Wall Bounce
     if (pong.ball.y - pong.ball.radius <= 0 || pong.ball.y + pong.ball.radius >= pongCanvas.height) {
         pong.ball.vy *= -1;
+        playPongSound(220, 0.06); // --- SOUND: Low wall bounce ---
     }
 
+    // Left Paddle Hit
     if (hitsRect(pong.ball, pong.left)) {
         pong.ball.x = pong.left.x + pong.left.width + pong.ball.radius;
         pong.ball.vx = Math.abs(pong.ball.vx) + 0.15;
+        playPongSound(480, 0.08); // --- SOUND: High player paddle hit ---
     }
+
+    // Right Paddle Hit
     if (hitsRect(pong.ball, pong.right)) {
         pong.ball.x = pong.right.x - pong.ball.radius;
         pong.ball.vx = -Math.abs(pong.ball.vx) - 0.15;
+        playPongSound(400, 0.08); // --- SOUND: Mid CPU paddle hit ---
     }
 
+    // Center Obstacles Hit
     pong.obstacles.forEach((obstacle) => {
-        if (hitsRect(pong.ball, obstacle)) pong.ball.vy *= -1;
+        if (hitsRect(pong.ball, obstacle)) {
+            pong.ball.vy *= -1;
+            playPongSound(310, 0.07, "triangle"); // --- SOUND: Bumper hit ---
+        }
     });
 
+    // Scoring
     if (pong.ball.x < 0) {
         pong.right.score += 1;
+        playPongSound(140, 0.25, "sawtooth"); // --- SOUND: CPU scores ---
         resetBall(-1);
     } else if (pong.ball.x > pongCanvas.width) {
         pong.left.score += 1;
+        playPongSound(600, 0.2); // --- SOUND: Player scores ---
         resetBall(1);
     }
 
+    // Game Over Check
     if (pong.left.score >= 10 || pong.right.score >= 10) {
         pongRunning = false;
         const playerWon = pong.left.score >= 10;
         pongStatus.textContent = playerWon ? "You win! +25 tickets" : "CPU wins";
         pongStart.textContent = "Play Again";
+
+        // --- SOUND: Win/Loss chime ---
+        playPongSound(playerWon ? 880 : 110, 0.4);
+
         if (playerWon && !pongAwarded) {
             finishGameAndAwardTickets(25);
             pongAwarded = true;
@@ -128,6 +171,7 @@ function startPong() {
     pongRunning = true;
     pongStatus.textContent = "Playing";
     pongStart.textContent = "Restart";
+    playPongSound(520, 0.1); // --- SOUND: Game start beep (also unlocks browser audio) ---
     resetBall(Math.random() > 0.5 ? 1 : -1);
     drawPong();
     pongFrame = requestAnimationFrame(updatePong);
