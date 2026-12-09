@@ -15,7 +15,7 @@ const pong = {
     ball: { x: 320, y: 180, radius: 8, vx: 7, vy: 5 },
     obstacles: [
         { x: 260, y: 92, width: 50, height: 70,  },
-        { x: 260, y: 258, width: 50, height: 70,  }
+        { x: 260, y: 170, width: 50, height: 70,  }
     ]
 };
 
