@@ -14,8 +14,8 @@ const pong = {
     right: { x: 608, y: 145, width: 12, height: 70, score: 0 },
     ball: { x: 320, y: 180, radius: 8, vx: 7, vy: 5 },
     obstacles: [
-        { x: 230, y: 92, width: 60, height: 8, vx: 0, vy: 10 },
-        { x: 230, y: 258, width: 60, height: 8, vx: 0, vy: 10 }
+        { x: 260, y: 92, width: 120, height: 8, vx: 0, vy: -2 },
+        { x: 260, y: 258, width: 120, height: 8, vx: 0, vy: 2 }
     ]
 };
 
@@ -74,6 +74,14 @@ function updatePong() { // Key functions for game state updating with paddle and
     if (pong.right.y + pong.right.height / 2 < pong.ball.y - 12) pong.right.y += 5.2;
     if (pong.right.y + pong.right.height / 2 > pong.ball.y + 12) pong.right.y -= 5.2;
     pong.right.y = Math.max(0, Math.min(pongCanvas.height - pong.right.height, pong.right.y));
+
+    pong.obstacles.forEach((obstacle) => {
+        obstacle.y += obstacle.vy;
+        if (obstacle.y <= 0 || obstacle.y + obstacle.height >= pongCanvas.height) {
+            obstacle.y = Math.max(0, Math.min(pongCanvas.height - obstacle.height, obstacle.y));
+            obstacle.vy *= -1;
+        }
+    });
 
     pong.ball.x += pong.ball.vx;
     pong.ball.y += pong.ball.vy;
