@@ -22,7 +22,7 @@ const pong = {
 function resetBall(direction = 1) {
     pong.ball.x = 320;
     pong.ball.y = 180;
-    pong.ball.vx = 25 * direction;
+    pong.ball.vx = 12.5 * direction;
     pong.ball.vy = (Math.random() > 0.5 ? 1 : -1) * (4.0 + Math.random() * 2.5);
 }
 
