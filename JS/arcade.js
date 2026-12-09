@@ -21,7 +21,7 @@ let pongAwarded = false;
 const pong = {
     left: { x: 20, y: 145, width: 12, height: 70, score: 0 },
     right: { x: 608, y: 145, width: 12, height: 70, score: 0 },
-    ball: { x: 320, y: 180, radius: 8, vx: 5, vy: 3.2 },
+    ball: { x: 320, y: 180, radius: 8, vx: 7, vy: 4 },
     obstacles: [
         { x: 260, y: 92, width: 120, height: 10 },
         { x: 260, y: 258, width: 120, height: 10 }
@@ -31,8 +31,8 @@ const pong = {
 function resetBall(direction = 1) {
     pong.ball.x = 320;
     pong.ball.y = 180;
-    pong.ball.vx = 5 * direction;
-    pong.ball.vy = (Math.random() > 0.5 ? 1 : -1) * (2.5 + Math.random() * 2);
+    pong.ball.vx = 25 * direction;
+    pong.ball.vy = (Math.random() > 0.5 ? 1 : -1) * (4.0 + Math.random() * 2.5);
 }
 
 function drawPong() {
@@ -43,12 +43,12 @@ function drawPong() {
     pongContext.fillStyle = "rgba(41, 247, 255, 0.35)";
     pongContext.fillRect(pongCanvas.width / 2 - 1, 0, 2, pongCanvas.height);
 
-    pongContext.fillStyle = "#29f7ff";
+    pongContext.fillStyle = "#f1ff29";
     pongContext.fillRect(pong.left.x, pong.left.y, pong.left.width, pong.left.height);
-    pongContext.fillStyle = "#ff3cac";
+    pongContext.fillStyle = "#ff3ceb";
     pongContext.fillRect(pong.right.x, pong.right.y, pong.right.width, pong.right.height);
 
-    pongContext.fillStyle = "#ffe66d";
+    pongContext.fillStyle = "#8aff6d";
     pongContext.beginPath();
     pongContext.arc(pong.ball.x, pong.ball.y, pong.ball.radius, 0, Math.PI * 2);
     pongContext.fill();
@@ -74,10 +74,10 @@ function hitsRect(ball, rect) {
 function updatePong() {
     if (!pongRunning) return;
 
-    if (keys.has("w")) pong.left.y -= 7;
-    if (keys.has("s")) pong.left.y += 7;
-    if (keys.has("ArrowUp")) pong.left.y -= 7;
-    if (keys.has("ArrowDown")) pong.left.y += 7;
+    if (keys.has("w")) pong.left.y -= 8;
+    if (keys.has("s")) pong.left.y += 8;
+    if (keys.has("ArrowUp")) pong.left.y -= 8;
+    if (keys.has("ArrowDown")) pong.left.y += 8;
     pong.left.y = Math.max(0, Math.min(pongCanvas.height - pong.left.height, pong.left.y));
 
     if (pong.right.y + pong.right.height / 2 < pong.ball.y - 12) pong.right.y += 5.2;
