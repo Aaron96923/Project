@@ -26,7 +26,7 @@ export async function signInPlayer() {
     const playerDoc = await getDoc(playerRef);
 
     if (!playerDoc.exists()) {
-      await setDoc(playerRef, { tickets: 50 });
+      await setDoc(playerRef, { tickets: 5 });
     }
     console.log("Logged in:", user.displayName);
   } catch (error) {
