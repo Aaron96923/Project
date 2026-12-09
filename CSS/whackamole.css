@@ -1,0 +1,96 @@
+
+/* Whack-a-Mole game layout */
+
+.mole-game-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin: 20px 0;
+}
+
+.mole-game-info h3 {
+    color: var(--yellow);
+    font-size: 1.2rem;
+}
+
+#mole-mode {
+    color: var(--cyan);
+}
+
+.mole-game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    gap: 15px;
+    justify-content: center;
+    width: fit-content;
+    margin: 30px auto;
+    padding: 25px;
+
+    background-color: var(--night);
+    border: 2px solid var(--cyan);
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(41, 247, 255, 0.2);
+}
+
+.mole-hole {
+    width: 120px;
+    height: 120px;
+    background-color: #444444;
+    border: 4px solid #000000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.mole-hole.mole-active {
+    background-color: #444444;
+}
+
+.mole-image {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.explosion-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#mole-start {
+    display: block;
+    margin: 0 auto;
+}
+
+@media (max-width: 450px) {
+    .mole-game-board {
+        grid-template-columns: repeat(3, minmax(0, 90px));
+        gap: 10px;
+    }
+
+    .mole-hole {
+        width: 90px;
+        height: 90px;
+    }
+
+    .mole-game-info {
+        gap: 12px;
+    }
+}
+
+#whack-a-mole {
+    background-color: var(--panel);
+    border: 2px solid var(--cyan);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 0 12px rgba(41, 247, 255, 0.2);
+}
