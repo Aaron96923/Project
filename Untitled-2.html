@@ -1,15 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSCI225 Arcade</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="CSS/arcade.css">
+    <link rel="stylesheet" href="CSS/whackamole.css">
 </head>
+
 <body>
+    <button id="google-login-btn">Log In with Google</button>
+
+    <script type="module" src="JS/firebase.js"></script>
+    <script type="module" src="JS/arcade.js"></script>
+    <script type="module" src="JS/whackamole.js"></script>
 
     <aside class="ticket-counter" aria-label="Ticket balance">
         <span>Tickets</span>
@@ -22,22 +31,22 @@
         <nav>
             <ul>
                 <li><a href="https://www.usca.edu/" target="_blank">USCA Main Website:</a></li>
-                
+
                 <li><a href="index.html">Home Page:</a></li>
-               
+
             </ul>
         </nav>
     </header>
 
-   
+
     <main>
-        
+
         <!-- Introduction Section -->
         <section class="introduction">
             <h2>Description</h2>
             <p>
                 Play Pong against a CPU and earn tickets when you win.
-                Your ticket balance is saved on this device.
+                Your ticket balance is tied to your Google account.
             </p>
         </section>
 
@@ -53,21 +62,61 @@
             <button class="game-button" id="pong-start" type="button">Start Pong</button>
         </section>
 
-        
+
+        <!-- Whack-a-Mole Game -->
+        <section class="game-panel" id="whack-a-mole">
+            <div class="game-heading">
+                <div>
+                    <h2>Whack-a-Mole</h2>
+                    <p>Click on the mole as many times as you can in 45 seconds. The final 15 seconds are Frenzy Mode. One point for each successful hit. 10 points = 1 ticket.</p>
+                    </p>
+                </div>
+                <strong id="mole-status" aria-live="polite">Ready</strong>
+            </div>
+
+            <div class="mole-game-info">
+                <h3>Score: <span id="mole-score">0</span></h3>
+                <h3>Time: <span id="mole-timer">45</span></h3>
+                <h3 id="mole-mode">Normal Mode</h3>
+            </div>
+
+            <div class="mole-game-board" id="mole-game-board"></div>
+
+            <button class="game-button" id="mole-start" type="button">
+                Start Game
+            </button>
+        </section>
+
+
+
         <!-- Portfolio Section -->
         <section class="reasoning">
             <h2>Reasoning</h2>
             <p>Why choose Pong for this website project?</p>
             <ul>
                 <li>
-                 <strong>Why Pong?</strong>
-                   Creating webpages, specifically front-end was a concept I was always interested in towards starting this major,
-                   and having the opportunity to implement it and learn it was something I felt would be an enjoyable process.
+                    <strong>Why Pong?</strong>
+                    Creating webpages, specifically front-end was a concept I was always interested in towards starting
+                    this major,
+                    and having the opportunity to implement it and learn it was something I felt would be an enjoyable
+                    process.
                 </li>
                 <li>
                     <strong>What I Learned</strong>
-                    It was something that would give me a very small glimpse into game design, also giving me something to learn and
+                    It was something that would give me a very small glimpse into game design, also giving me something
+                    to learn and
                     as giving me a better idea of how to work with Firebase and other web elements.
+                </li>
+            </ul>
+            <p>Why choose Whack-a-Mole for this website project?</p>
+            <ul>
+                <li>
+                    <strong>Why Whack-a-Mole?</strong>
+                    I thought it would be a fun game to play and implement, and was the first thing that came to mind when thinking of a game to make. 
+                </li>
+                <li>
+                    <strong>What I Learned</strong>
+                    I learned how to change the pitch and volume of audio dynamically, and also learned how to make a goofy mole in Google Drawings.
                 </li>
             </ul>
         </section>
@@ -95,12 +144,12 @@
                 471 University Pkwy, Aiken, SC 29801
             </address>
         </section>
-        
+
         <section class="copyright">
-            <p>&copy; 2026, [Aaron Walton and Connor Getson]. All rights reserved. <em>Usage for the class of CSCI 225.</em></p>
+            <p>&copy; 2026, [Aaron Walton and Connor Getson]. All rights reserved. <em>Usage for the class of CSCI
+                    225.</em></p>
         </section>
     </footer>
-
-<script src="JS/arcade.js"></script>
 </body>
+
 </html>

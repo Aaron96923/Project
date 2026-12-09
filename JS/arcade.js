@@ -1,13 +1,4 @@
-const ticketCount = document.querySelector("#ticket-count");
-let tickets = Number(localStorage.getItem("arcadeTickets") || 0);
-
-function saveTickets(amount) {
-    tickets += amount;
-    localStorage.setItem("arcadeTickets", String(tickets));
-    ticketCount.textContent = String(tickets);
-}
-
-ticketCount.textContent = String(tickets);
+import { finishGameAndAwardTickets } from './firebase.js';
 
 const pongCanvas = document.querySelector("#pong-canvas");
 const pongContext = pongCanvas.getContext("2d");
@@ -118,7 +109,7 @@ function updatePong() {
         pongStatus.textContent = playerWon ? "You win! +25 tickets" : "CPU wins";
         pongStart.textContent = "Play Again";
         if (playerWon && !pongAwarded) {
-            saveTickets(25);
+            finishGameAndAwardTickets(25);
             pongAwarded = true;
         }
     }
