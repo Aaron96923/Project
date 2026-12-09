@@ -8,16 +8,14 @@ const keys = new Set();
 let pongFrame = 0;
 let pongRunning = false;
 let pongAwarded = false;
-const cpuPaddleSpeed = 3;
-const cpuReactionOffset = 20;
 
 const pong = {
     left: { x: 20, y: 145, width: 12, height: 70, score: 0 },
     right: { x: 608, y: 145, width: 12, height: 70, score: 0 },
     ball: { x: 320, y: 180, radius: 8, vx: 7, vy: 5 },
     obstacles: [
-        { x: 260, y: 92, width: 120, height: 8, vx: 0, vy: -2 },
-        { x: 260, y: 258, width: 120, height: 8, vx: 0, vy: 2 }
+        { x: 260, y: 92,  radius: 8, width: 8, height: 8, vx: 0, vy: -2 },
+        { x: 260, y: 258, radius: 8, width: 8, height: 8, vx: 0, vy: 2 }
     ]
 };
 
@@ -73,9 +71,8 @@ function updatePong() { // Key functions for game state updating with paddle and
     if (keys.has("ArrowDown")) pong.left.y += 8;
     pong.left.y = Math.max(0, Math.min(pongCanvas.height - pong.left.height, pong.left.y));
 
-    const cpuPaddleCenter = pong.right.y + pong.right.height / 2;
-    if (cpuPaddleCenter < pong.ball.y - cpuReactionOffset) pong.right.y += cpuPaddleSpeed;
-    if (cpuPaddleCenter > pong.ball.y + cpuReactionOffset) pong.right.y -= cpuPaddleSpeed;
+    if (pong.right.y + pong.right.height / 2 < pong.ball.y - 12) pong.right.y += 5.2;
+    if (pong.right.y + pong.right.height / 2 > pong.ball.y + 12) pong.right.y -= 5.2;
     pong.right.y = Math.max(0, Math.min(pongCanvas.height - pong.right.height, pong.right.y));
 
     pong.obstacles.forEach((obstacle) => {
