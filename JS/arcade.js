@@ -12,10 +12,10 @@ let pongAwarded = false;
 const pong = {
     left: { x: 20, y: 145, width: 12, height: 70, score: 0 },
     right: { x: 608, y: 145, width: 12, height: 70, score: 0 },
-    ball: { x: 320, y: 180, radius: 8, vx: 7, vy: 4 },
+    ball: { x: 320, y: 180, radius: 8, vx: 7, vy: 5 },
     obstacles: [
-        { x: 260, y: 92, width: 120, height: 10 },
-        { x: 260, y: 258, width: 120, height: 10 }
+        { x: 260, y: 92, width: 120, height: 8 },
+        { x: 260, y: 258, width: 120, height: 8 }
     ]
 };
 
@@ -26,7 +26,7 @@ function resetBall(direction = 1) {
     pong.ball.vy = (Math.random() > 0.5 ? 1 : -1) * (4.0 + Math.random() * 2.5);
 }
 
-function drawPong() {
+function drawPong() { // Fills the game with the colors of the paddles and balls for all sides, including the obstacles and the center line near the score
     pongContext.clearRect(0, 0, pongCanvas.width, pongCanvas.height);
     pongContext.fillStyle = "#09051d";
     pongContext.fillRect(0, 0, pongCanvas.width, pongCanvas.height);
@@ -62,7 +62,7 @@ function hitsRect(ball, rect) {
         ball.y - ball.radius <= rect.y + rect.height;
 }
 
-function updatePong() {
+function updatePong() { // Key functions for game state updating with paddle and ball movement, as well as paddle and ball speeds corresponding with key presses
     if (!pongRunning) return;
 
     if (keys.has("w")) pong.left.y -= 8;
